@@ -5,3 +5,6 @@ insert into VENUE (VENUE_NAME, LINK_MORE_INFO, CAPACITY,
 values ('De Club', 'https://transitm.mechelen.be/de-club',
         150, false, true, false, true, 'Mechelen', 2,
         '/img/venue_club.jpg');
+
+insert into CLIENT (NAME, NR_OF_ORDERS, TOTAL_AMOUNT, DISCOUNT_TAKEN)
+values ('Vera', '50', 5000, 100);
