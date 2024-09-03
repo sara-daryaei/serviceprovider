@@ -4,6 +4,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+import static java.time.LocalDateTime.now;
+
 @Controller
 public class HomeController {
     @GetMapping({"/", "/home"})
@@ -25,4 +30,14 @@ public class HomeController {
 
         return "about";
     }
+
+    @GetMapping("/pay")
+    public String pay(Model model) {
+        LocalDateTime now = now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        model.addAttribute("today", formatter.format(now));
+        model.addAttribute("payday", formatter.format(now.plusDays(30)));
+        return "pay";
+    }
+
 }
