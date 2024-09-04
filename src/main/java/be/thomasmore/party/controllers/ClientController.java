@@ -20,6 +20,11 @@ public class ClientController {
         this.clientRepository = clientRepository;
     }
 
+    @GetMapping("/clienthome")
+    public String home(Model model) {
+        return "clienthome";
+    }
+
     @GetMapping("/clientgreeting")
     public String clientGreeting(Model model) {
         final Optional<Client> clientFromDb = clientRepository.findById(1);
