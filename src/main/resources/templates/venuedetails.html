@@ -35,9 +35,31 @@
 
 <main class="container" th:object="${venue}">
     <h2 class="text-center display-1 mb-3" th:text="*{venueName}"></h2>
+    <h3 class="col text-center">
+        <div th:text="*{city}"/>
+    </h3>
     <div class="my-3 p-0">
         zie <a th:href="*{linkMoreInfo}" th:text="*{linkMoreInfo}" target="_blank"/>
     </div>
+
+    <div class="container m-0 p-0 py-2 bg-light">
+        <h3>faciliteiten:</h3>
+        <div class="row m-0 p-0 gap-0 row-gap-1">
+            <div class="col border rounded col-6 col-sm-12 col-md-6 col-lg-6 col-xl-4 text-center bg-white"
+                 th:text="|max *{capacity} personen|"/>
+            <div class="col border rounded col-6 col-sm-12 col-md-6 col-lg-6 col-xl-4 text-center bg-white"
+                 th:text="|*{distanceFromPublicTransportInKm}km van openbaar vervoer|"/>
+            <div class="col border rounded col-6 col-sm-12 col-md-6 col-lg-6 col-xl-4 text-center bg-white"
+                 th:text="|eten voorzien: *{foodProvided ? 'ja' : 'nee'}|"/>
+            <div class="col border rounded col-6 col-sm-12 col-md-6 col-lg-6 col-xl-4 text-center bg-white"
+                 th:text="|binnen: *{indoor ? 'ja' : 'nee'}|"/>
+            <div class="col border rounded col-6 col-sm-12 col-md-6 col-lg-6 col-xl-4 text-center bg-white"
+                 th:text="|buiten: *{outdoor ? 'ja' : 'nee'}|"/>
+            <div class="col border rounded col-6 col-sm-12 col-md-6 col-lg-6 col-xl-4 text-center bg-white"
+                 th:text="|gratis parking: *{freeParkingAvailable ? 'ja' : 'nee'}|"/>
+        </div>
+    </div>
+
 </main>
 
 <footer class="footer mt-auto pt-2 border-top text-center" th:fragment="footerHome">
