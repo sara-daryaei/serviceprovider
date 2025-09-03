@@ -14,7 +14,15 @@ public class HomeController {
     }
 
     @GetMapping("/about")
-    public String about() {
+    public String about(Model model) {
+        String myName = "Anne Van Goethem";
+        String myStreet = "Koning Albertlaan 23";
+        String myCity = "Leuven";
+
+        model.addAttribute("myName", myName);
+        model.addAttribute("myStreet", myStreet);
+        model.addAttribute("myCity", myCity);
+
         return "about";
     }
 }
