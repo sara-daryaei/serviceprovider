@@ -20,6 +20,7 @@ public class Venue {
     private boolean freeParkingAvailable;
     private String city;
     private int distanceFromPublicTransportInKm;
+    private String imageUrl;
 
     public Integer getId() {
         return id;
@@ -99,5 +100,13 @@ public class Venue {
 
     public void setOutdoor(boolean outdoor) {
         this.outdoor = outdoor;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }
