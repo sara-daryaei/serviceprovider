@@ -6,6 +6,8 @@
 <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-dark">
     <div th:replace="fragments/header :: navbar"></div>
 
+    <a th:href="@{/venuedetails/{id}(id=${prevId})}">prev</a>
+    <a th:href="@{/venuedetails/{id}(id=${nextId})}">next</a>
 
 <main class="container" th:if="${venue}" th:object="${venue}">
     <h2 th:text="*{venueName}"></h2>

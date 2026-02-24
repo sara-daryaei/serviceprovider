@@ -1,17 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-<h1>Venue list</h1>
-<ul>
-    <li><a href="/venuedetails/1">Venue 1</a></li>
-    <li><a href="/venuedetails/2">Venue 2</a></li>
-    <li><a href="/venuedetails/3">Venue 3</a></li>
-</ul>
+<head th:replace="fragments/header :: headerelement"></head>
+
+<main class="container pt-5 mt-5">
+    <div th:replace="fragments/header :: navbar"></div>
+
+    <h1 class="mb-4">zalen</h1>
+
+    <div class="row">
+
+        <div th:each="venue : ${venues}"
+             th:object="${venue}"
+             class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+
+            <div class="card text-center h-100 p-2">
+
+                <a th:href="@{/venuedetails/{id}(id=*{id})}"
+                   class="text-decoration-none text-dark">
 
 
-</body>
-</html>
+                    <h3 th:text="*{venueName}"></h3>
+
+
+                    <p th:text="|*{capacity} personen|"></p>
+
+
+                    <img th:if="*{imageUrl}" th:src="@{*{imageUrl}}" th:alt="test"
+                         class="img-fluid w-100 m-0 px-1 mt-auto"
+                       />
+
+
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</main>
